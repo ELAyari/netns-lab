@@ -155,11 +155,21 @@ All three commands run in CI on every push and pull request.
 
 ## Deployment
 
+Live demo: **https://netns-lab.nasreddine-ayari.workers.dev**
+
 `.github/workflows/deploy-web.yml` builds the Dioxus bundle with `dx bundle`
-and deploys `dist/` to Cloudflare Pages. Add two repository secrets:
+and deploys it with `wrangler deploy` (Cloudflare Pages, now part of Workers).
+Add two repository secrets:
 
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
+
+Manual deploy:
+
+```bash
+cd web && dx bundle --platform web --release --out-dir dist && cd ..
+npx wrangler deploy
+```
 
 ---
 

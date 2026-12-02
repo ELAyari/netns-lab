@@ -33,7 +33,7 @@ ProjectCaseStudy {
         "ARP is a simplified global IP-to-interface lookup instead of per-link neighbour caches, which favours deterministic traces over protocol realism.",
     ],
     repo_url: Some("https://github.com/ELAyari/netns-lab"),
-    live_url: Some("https://netns-lab.pages.dev"),
+    live_url: Some("https://netns-lab.nasreddine-ayari.workers.dev"),
     diagram_type: "network-namespace",
 },
 ```
