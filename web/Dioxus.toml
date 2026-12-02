@@ -1,0 +1,11 @@
+[application]
+name = "netns-lab-web"
+default_platform = "web"
+out_dir = "dist"
+
+[web.wasm_opt]
+level = "z"
+
+[web.watcher]
+index_on_404 = true
+watch_path = ["src", "../core/src"]

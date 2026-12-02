@@ -1,0 +1,14 @@
+[package]
+name = "netns-lab-web"
+description = "Interactive Dioxus/WASM view of the NetNS Lab simulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+dioxus = { workspace = true }
+netns-lab-core = { workspace = true }
+serde_json.workspace = true
+gloo-timers = { version = "0.3", features = ["futures"] }

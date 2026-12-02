@@ -1,0 +1,17 @@
+[package]
+name = "netns-lab"
+description = "Command-line packet tracer for Linux network namespaces"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "netns-lab"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+serde_json.workspace = true
+netns-lab-core = { workspace = true }

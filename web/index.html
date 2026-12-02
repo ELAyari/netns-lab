@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetNS Lab — Linux Network Namespace Simulator</title>
+    <style>
+      :root {
+        --navy: #080d18;
+        --bg: #101827;
+        --card: #0d1525;
+        --accent: #38bdf8;
+        --accent-2: #22d3ee;
+        --muted: #94a3b8;
+        --text: #e8f0fc;
+        --border: rgba(56, 189, 248, 0.22);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--navy);
+        color: var(--text);
+        font-size: 13px;
+      }
+      .header {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 24px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .header h1 { margin: 0; font-size: 15px; letter-spacing: .12em; }
+      .badge {
+        font-size: 10px;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        padding: 3px 8px;
+        border-radius: 3px;
+      }
+      .main { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
+      .lede { color: var(--muted); line-height: 1.7; margin: 0 0 24px; }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+      .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+      .controls label { display: flex; flex-direction: column; gap: 6px; font-size: 10px; color: var(--muted); letter-spacing: .1em; }
+      .controls input, .controls select {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid #334155;
+        border-radius: 4px;
+        padding: 8px 10px;
+        font: inherit;
+        min-width: 120px;
+      }
+      .controls .toggle { flex-direction: row; align-items: center; gap: 6px; letter-spacing: 0; }
+      .controls .toggle input { min-width: auto; }
+      button {
+        font: inherit;
+        border-radius: 4px;
+        padding: 9px 14px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .primary { background: var(--accent); color: var(--navy); border: none; }
+      .ghost { background: transparent; color: var(--accent-2); border: 1px solid var(--border); }
+      button:hover { opacity: .85; }
+      .stage { overflow-x: auto; }
+      .trace-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .trace-head h2 { margin: 0; font-size: 12px; letter-spacing: .12em; }
+      .status { font-size: 11px; padding: 3px 8px; border-radius: 3px; color: #34d399; background: rgba(52, 211, 153, .12); }
+      .status.muted { color: var(--muted); background: rgba(148, 163, 184, .1); }
+      .hop-list { display: flex; flex-direction: column; gap: 3px; }
+      .hop {
+        display: grid;
+        grid-template-columns: 26px 72px 90px 62px 1fr;
+        gap: 10px;
+        align-items: center;
+        padding: 7px 9px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background: var(--bg);
+        color: var(--muted);
+      }
+      .hop.active { border-color: var(--accent); background: #123047; color: var(--text); }
+      .num { color: #64748b; }
+      .ns { color: var(--accent-2); }
+      .stage { color: #a5b4fc; }
+      .verdict { font-weight: 700; }
+      .verdict.pass { color: #34d399; }
+      .verdict.delivered { color: #34d399; }
+      .verdict.drop, .verdict.error { color: #fb7185; }
+      .verdict.reject { color: #fbbf24; }
+      .detail { font-size: 11px; }
+      .empty { color: var(--muted); }
+      footer { color: var(--muted); text-align: center; font-size: 11px; padding: 20px; }
+      footer a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="main"></div>
+  </body>
+</html>

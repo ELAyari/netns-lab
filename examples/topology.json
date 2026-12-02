@@ -1,0 +1,141 @@
+{
+  "namespaces": [
+    {
+      "name": "client",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "ip": "10.0.0.2",
+          "cidr": { "addr": "10.0.0.0", "prefix": 24 },
+          "mac": [2, 0, 0, 0, 0, 1]
+        }
+      ],
+      "routes": [
+        {
+          "dst": { "addr": "0.0.0.0", "prefix": 0 },
+          "via": "10.0.0.1",
+          "dev": "eth0"
+        }
+      ],
+      "iptables": {
+        "input_policy": "Accept",
+        "forward_policy": "Accept",
+        "output_policy": "Accept",
+        "rules": []
+      }
+    },
+    {
+      "name": "router",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "ip": "10.0.0.1",
+          "cidr": { "addr": "10.0.0.0", "prefix": 24 },
+          "mac": [2, 0, 0, 0, 0, 2]
+        },
+        {
+          "name": "eth1",
+          "ip": "10.0.1.1",
+          "cidr": { "addr": "10.0.1.0", "prefix": 24 },
+          "mac": [2, 0, 0, 0, 0, 3]
+        }
+      ],
+      "routes": [
+        {
+          "dst": { "addr": "10.0.0.0", "prefix": 24 },
+          "via": null,
+          "dev": "eth0"
+        },
+        {
+          "dst": { "addr": "10.0.1.0", "prefix": 24 },
+          "via": null,
+          "dev": "eth1"
+        }
+      ],
+      "iptables": {
+        "input_policy": "Accept",
+        "forward_policy": "Accept",
+        "output_policy": "Accept",
+        "rules": [
+          {
+            "chain": "Forward",
+            "src": null,
+            "dst": null,
+            "protocol": "Icmp",
+            "target": "Accept",
+            "comment": "allow health checks"
+          }
+        ]
+      }
+    },
+    {
+      "name": "server",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "ip": "10.0.1.2",
+          "cidr": { "addr": "10.0.1.0", "prefix": 24 },
+          "mac": [2, 0, 0, 0, 0, 4]
+        }
+      ],
+      "routes": [
+        {
+          "dst": { "addr": "0.0.0.0", "prefix": 0 },
+          "via": "10.0.1.1",
+          "dev": "eth0"
+        }
+      ],
+      "iptables": {
+        "input_policy": "Accept",
+        "forward_policy": "Accept",
+        "output_policy": "Accept",
+        "rules": []
+      }
+    },
+    {
+      "name": "monitor",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "ip": "10.0.1.3",
+          "cidr": { "addr": "10.0.1.0", "prefix": 24 },
+          "mac": [2, 0, 0, 0, 0, 5]
+        }
+      ],
+      "routes": [
+        {
+          "dst": { "addr": "0.0.0.0", "prefix": 0 },
+          "via": "10.0.1.1",
+          "dev": "eth0"
+        }
+      ],
+      "iptables": {
+        "input_policy": "Accept",
+        "forward_policy": "Accept",
+        "output_policy": "Accept",
+        "rules": []
+      }
+    }
+  ],
+  "links": [
+    {
+      "Veth": {
+        "name": "veth-c2r",
+        "a": { "namespace": "client", "interface": "eth0" },
+        "b": { "namespace": "router", "interface": "eth0" },
+        "up": true
+      }
+    },
+    {
+      "Bridge": {
+        "name": "br0",
+        "ports": [
+          { "namespace": "router", "interface": "eth1" },
+          { "namespace": "server", "interface": "eth0" },
+          { "namespace": "monitor", "interface": "eth0" }
+        ],
+        "mac_table": []
+      }
+    }
+  ]
+}
